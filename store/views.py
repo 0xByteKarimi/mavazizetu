@@ -17,9 +17,14 @@ def detail(request, pk):
     return render(request, "store/detail.html", {"product": product})
 
 @require_POST
+@require_POST
 def add_to_cart(request, pk):
     get_object_or_404(Product, pk=pk)
-    cart.add(request, pk)
+    try:
+        qty = int(request.POST.get("quantity", 1))
+    except ValueError:
+        qty = 1
+    cart.add(request, pk, max(1, min(qty, 20)))
     return redirect("cart")
 
 @require_POST

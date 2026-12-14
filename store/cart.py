@@ -1,9 +1,9 @@
 from .models import Product
 
-def add(request, product_id):
+def add(request, product_id, qty=1):
     cart = request.session.get("cart", {})
     key = str(product_id)
-    cart[key] = cart.get(key, 0) + 1
+    cart[key] = cart.get(key, 0) + qty
     request.session["cart"] = cart
 
 def remove(request, product_id):

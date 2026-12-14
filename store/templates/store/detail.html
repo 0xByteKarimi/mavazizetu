@@ -10,8 +10,12 @@
   <h1>{{ product.name }}</h1>
   <p>{{ product.description }}</p>
   <p>KSh {{ product.price }}</p>
-  <form method="post" action="{% url 'add' product.pk %}">
-    {% csrf_token %}<button>Add to cart</button>
+    <form method="post" action="{% url 'add' product.pk %}">
+    {% csrf_token %}
+    <label>Quantity
+      <input type="number" name="quantity" value="1" min="1" max="20">
+    </label>
+    <button>Add to cart</button>
   </form>
 </div>
 {% endblock %}
