@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mavazizetu</title>
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+  <header>
+    <a class="logo" href="{% url 'home' %}">mavazizetu</a>
+    <button id="menu-btn" aria-label="Menu">☰</button>
+    <nav id="menu">
+      <a href="{% url 'home' %}">All</a>
+      <a href="{% url 'home' %}?category=women">Women</a>
+      <a href="{% url 'home' %}?category=men">Men</a>
+      <a href="{% url 'home' %}?category=kids">Kids</a>
+      <a href="{% url 'cart' %}">Cart</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>© 2026 mavazizetu · Demo store</footer>
+  <script src="{% static 'store/main.js' %}"></script>
+</body>
+</html>

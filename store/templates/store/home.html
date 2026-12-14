@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero"><h1>Our clothes, your style</h1></section>
+<input id="search" type="search" placeholder="Search clothes">
+<div class="grid">
+  {% for p in products %}
+  <a class="card" data-name="{{ p.name|lower }}" href="{% url 'detail' p.pk %}">
+    {% if p.image %}
+      <img class="photo" src="{% static 'store/images/'|add:p.image %}" alt="{{ p.name }}">
+    {% else %}
+      <div class="pic">{{ p.emoji }}</div>
+    {% endif %}
+    <h3>{{ p.name }}</h3>
+    <p>KSh {{ p.price }}</p>
+  </a>
+  {% empty %}
+  <p>No products yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

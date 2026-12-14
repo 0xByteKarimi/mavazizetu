@@ -1,0 +1,19 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="box">
+  <h1>Your cart</h1>
+  {% for l in lines %}
+  <form method="post" action="{% url 'remove' l.product.pk %}">
+    {% csrf_token %}
+    {{ l.qty }} x {{ l.product.name }}: KSh {{ l.subtotal }}
+    <button>Remove</button>
+  </form>
+  {% empty %}
+  <p>Your cart is empty.</p>
+  {% endfor %}
+  {% if lines %}
+  <h2>Total: KSh {{ total }}</h2>
+  <a href="{% url 'checkout' %}">Checkout</a>
+  {% endif %}
+</div>
+{% endblock %}
