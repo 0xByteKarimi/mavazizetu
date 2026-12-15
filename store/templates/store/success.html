@@ -1,7 +1,10 @@
 {% extends "store/base.html" %}
 {% block content %}
-<div class="box">
+<div class="box narrow">
   <h1>Asante, {{ order.name }}!</h1>
-  <p>Order #{{ order.pk }} received.</p>
+  <p class="ok">✅ Your order has been received.</p>
+  <p>Order <strong>#{{ order.pk }}</strong>. To track progress, check your email at
+  <strong>{{ order.email }}</strong>.</p>
+  <a class="btn" href="{% url 'home' %}">Continue shopping</a>
 </div>
 {% endblock %}

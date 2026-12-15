@@ -1,0 +1,20 @@
+{% extends "store/dashboard/dash_base.html" %}
+{% block dash %}
+<h1>Products</h1>
+<div class="scroll">
+<table class="table">
+  <tr><th>Photo</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Add stock</th><th></th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{% if p.image_url %}<img src="{{ p.image_url }}" alt="">{% else %}{{ p.emoji }}{% endif %}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.get_category_display }}</td>
+    <td>{% include "store/_price.html" %}</td>
+    <td>{% if p.stock == 0 %}<span class="out">Out</span>{% elif p.low_stock %}<span class="low">{{ p.stock }}</span>{% else %}{{ p.stock }}{% endif %}</td>
+    <td>{% include "store/dashboard/_restock.html" %}</td>
+    <td><a href="{% url 'dash_product_edit' p.pk %}">Edit</a></td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

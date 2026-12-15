@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block content %}
+<section class="hero"><h1>Deals</h1><p>Save on selected styles while stock lasts.</p></section>
+<div class="grid">
+  {% for p in products %}{% include "store/_card.html" %}
+  {% empty %}<p>No deals right now. Check back soon!</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+<a class="card" data-name="{{ p.name|lower }}" href="{% url 'detail' p.pk %}">
+  <div class="thumb">
+    {% if p.on_sale %}<span class="badge sale">-{{ p.discount_percent }}%</span>{% endif %}
+    {% if not p.in_stock %}<span class="badge out">Out of stock</span>{% endif %}
+    {% if p.image_url %}
+      <img class="photo" src="{{ p.image_url }}" alt="{{ p.name }}">
+    {% else %}
+      <div class="pic">{{ p.emoji }}</div>
+    {% endif %}
+  </div>
+  <h3>{{ p.name }}</h3>
+  <p class="price">{% include "store/_price.html" %}</p>
+  {% if p.low_stock %}<p class="low">Only {{ p.stock }} left!</p>{% endif %}
+</a>

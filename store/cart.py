@@ -16,5 +16,5 @@ def contents(request):
     lines = []
     for product in Product.objects.filter(id__in=cart.keys()):
         qty = cart[str(product.id)]
-        lines.append({"product": product, "qty": qty, "subtotal": product.price * qty})
+        lines.append({"product": product, "qty": qty, "subtotal": product.sale_price * qty})
     return lines, sum(line["subtotal"] for line in lines)

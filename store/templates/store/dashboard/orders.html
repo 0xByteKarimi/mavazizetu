@@ -1,0 +1,23 @@
+{% extends "store/dashboard/dash_base.html" %}
+{% block dash %}
+<h1>Orders</h1>
+<div class="scroll">
+<table class="table">
+  <tr><th>#</th><th>Date</th><th>Customer</th><th>Contact</th><th>Delivery</th><th>Items</th><th>Payment</th><th>Total</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o.pk }}</td>
+    <td>{{ o.created|date:"d M Y H:i" }}</td>
+    <td>{{ o.name }}</td>
+    <td>{{ o.email }}<br>{{ o.phone }}</td>
+    <td>{{ o.address }}</td>
+    <td>{{ o.items }}</td>
+    <td>{{ o.get_payment_method_display }}</td>
+    <td>KSh {{ o.total }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="8">No orders yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

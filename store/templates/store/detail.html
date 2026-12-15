@@ -1,21 +1,25 @@
 {% extends "store/base.html" %}
-{% load static %}
 {% block content %}
 <div class="box">
- {% if p.image %}
-  <img class="photo" src="{% static 'store/images/'|add:p.image %}" alt="{{ p.name }}">
-{% else %}
-  <div class="pic">{{ p.emoji }}</div>
-{% endif %}
+  {% if product.image_url %}
+    <img class="photo" src="{{ product.image_url }}" alt="{{ product.name }}">
+  {% else %}
+    <div class="pic">{{ product.emoji }}</div>
+  {% endif %}
   <h1>{{ product.name }}</h1>
   <p>{{ product.description }}</p>
-  <p>KSh {{ product.price }}</p>
+  <p class="price">{% include "store/_price.html" with p=product %}</p>
+  {% if not product.in_stock %}
+    <p class="out">Out of stock</p>
+  {% else %}
+    {% if product.low_stock %}<p class="low">Only {{ product.stock }} left!</p>{% endif %}
     <form method="post" action="{% url 'add' product.pk %}">
-    {% csrf_token %}
-    <label>Quantity
-      <input type="number" name="quantity" value="1" min="1" max="20">
-    </label>
-    <button>Add to cart</button>
-  </form>
+      {% csrf_token %}
+      <label>Quantity
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+      </label>
+      <button>Add to cart</button>
+    </form>
+  {% endif %}
 </div>
 {% endblock %}

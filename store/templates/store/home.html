@@ -1,21 +1,26 @@
 {% extends "store/base.html" %}
-{% load static %}
 {% block content %}
-<section class="hero"><h1>Our clothes, your style</h1></section>
+{% if restocked %}
+<div id="restock-popup" class="popup" data-key="{{ restock_key }}" hidden>
+  <div class="popup-card">
+    <button class="popup-close" aria-label="Close">×</button>
+    <h2>🎉 Back in stock!</h2>
+    <p>We have restocked:</p>
+    <ul>{% for p in restocked %}<li><a href="{% url 'detail' p.pk %}">{{ p.name }}</a></li>{% endfor %}</ul>
+    <p>Look out for our amazing deals this week!</p>
+    <a class="btn" href="{% url 'deals' %}">See deals</a>
+  </div>
+</div>
+{% endif %}
+<section class="hero">
+  <h1>Style for every size and age</h1>
+  <p>Fresh looks from mavazizetu</p>
+  <a class="btn" href="{% url 'deals' %}">Shop deals</a>
+</section>
 <input id="search" type="search" placeholder="Search clothes">
 <div class="grid">
-  {% for p in products %}
-  <a class="card" data-name="{{ p.name|lower }}" href="{% url 'detail' p.pk %}">
-    {% if p.image %}
-      <img class="photo" src="{% static 'store/images/'|add:p.image %}" alt="{{ p.name }}">
-    {% else %}
-      <div class="pic">{{ p.emoji }}</div>
-    {% endif %}
-    <h3>{{ p.name }}</h3>
-    <p>KSh {{ p.price }}</p>
-  </a>
-  {% empty %}
-  <p>No products yet.</p>
+  {% for p in products %}{% include "store/_card.html" %}
+  {% empty %}<p>No products yet.</p>
   {% endfor %}
 </div>
 {% endblock %}

@@ -1,0 +1,5 @@
+<form class="restock" method="post" action="{% url 'dash_restock' p.pk %}">
+  {% csrf_token %}
+  <input type="number" name="quantity" value="10" min="1" max="1000" aria-label="Quantity to add">
+  <button>Restock</button>
+</form>

@@ -1,0 +1,10 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="dash-nav">
+  <a href="{% url 'dash' %}">Overview</a>
+  <a href="{% url 'dash_orders' %}">Orders</a>
+  <a href="{% url 'dash_products' %}">Products</a>
+  <a class="btn" href="{% url 'dash_product_add' %}">+ Add product</a>
+</div>
+{% block dash %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "store/dashboard/dash_base.html" %}
+{% block dash %}
+<div class="box auth mid">
+  <h1>{% if product %}Edit {{ product.name }}{% else %}Add a product{% endif %}</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}{{ form.as_p }}
+    <button>Save product</button>
+  </form>
+  <p><a href="{% url 'dash_products' %}">← Back to products</a></p>
+</div>
+{% endblock %}

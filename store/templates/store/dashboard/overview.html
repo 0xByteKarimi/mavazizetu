@@ -1,0 +1,38 @@
+{% extends "store/dashboard/dash_base.html" %}
+{% block dash %}
+<h1>Shop dashboard</h1>
+<div class="stats">
+  <div class="stat"><span>{{ order_count }}</span>Orders</div>
+  <div class="stat"><span>KSh {{ revenue|floatformat:0 }}</span>Total sales</div>
+  <div class="stat warn"><span>{{ low_count }}</span>Low stock</div>
+  <div class="stat warn"><span>{{ out_count }}</span>Out of stock</div>
+</div>
+
+<h2>Needs restocking</h2>
+<div class="scroll">
+<table class="table">
+  <tr><th>Product</th><th>Stock</th><th>Add stock</th></tr>
+  {% for p in needs %}
+  <tr>
+    <td>{{ p.name }}</td>
+    <td>{% if p.stock == 0 %}Out of stock{% else %}{{ p.stock }} left{% endif %}</td>
+    <td>{% include "store/dashboard/_restock.html" %}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="3">Everything is well stocked 🎉</td></tr>
+  {% endfor %}
+</table>
+</div>
+
+<h2>Latest orders</h2>
+<div class="scroll">
+<table class="table">
+  <tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th></tr>
+  {% for o in recent %}
+  <tr><td>{{ o.pk }}</td><td>{{ o.name }}</td><td>{{ o.items }}</td><td>KSh {{ o.total }}</td></tr>
+  {% empty %}
+  <tr><td colspan="4">No orders yet.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
