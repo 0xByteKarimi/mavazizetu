@@ -139,7 +139,7 @@ python manage.py runserver
 ## Deployment steps
 Before deployment it's necessary to create a customized budget and also use a pricing calculator to estimate costs for services used in deployment.
 
-![Budget and cost estimate](docs/screenshots/cost-estimate.png)
+![Budget and cost estimate](docs/screenshots/cost-estimated.png)
 
 The deployment was completed in stages, beginning with application development and local testing before moving to AWS infrastructure configuration.
 
