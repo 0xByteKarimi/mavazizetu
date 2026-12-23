@@ -14,6 +14,8 @@ A Django-based e-commerce website deployed on Amazon EC2, with a geographically 
 
 **Live URL:** https://d1867aln8pg643.cloudfront.net/ ( taken offline to save costs)
 
+Read the full write-up on Medium: [Deploying My First AWS Project: Building and Hosting Mavazi Zetu](https://medium.com/@muthonisheryl40/deploying-my-first-aws-project-building-and-hosting-mavazi-zetu-with-docker-ec2-and-cloudfront-60777fff45d9)
+
 ## Project Overview
 This project was developed to address a cloud infrastructure scenario in which an e-commerce company wants to host its website on Amazon EC2 while restricting website access to visitors from Africa and Asia.
 

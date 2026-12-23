@@ -1,6 +1,6 @@
 ---
 title: "Deploying My First AWS Project: Building and Hosting Mavazi Zetu"
-published: false
+published: true
 description: "Follow my journey deploying a Django e-commerce store on AWS using Docker, EC2, CloudFront and geographical access restrictions."
 tags: aws, docker, django, devops
 cover_image: https://raw.githubusercontent.com/Sherylmm/mavazizetu-aws/main/docs/screenshots/home-page.png
