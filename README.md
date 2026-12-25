@@ -54,6 +54,11 @@ The application is hosted on an Azure Ubuntu Virtual Machine. Docker Compose man
                   SQLite DB
 ```
 
+**Architecture Diagram:**
+
+![Azure Diagram](doc/screenshoots/azure-django-deployment.drawio.png)
+
+
 **Infrastructure components:**
 
 - Azure Ubuntu Virtual Machine hosted in South Africa North.
